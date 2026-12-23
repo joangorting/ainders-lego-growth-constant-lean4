@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "DK1-LEGO: Machine-Checked Two-Sided Bounds 431/5 <= mu <= 418/3 and Exact Counts a(1)..a(4) for 2x4 LEGO Bricks (OEIS A112389)"
+  description: >-
+    Machine-checked Lean 4.36.0 formalization establishing new rigorous two-sided
+    bounds 431/5 = 86.2 <= mu <= 418/3 = 139.3333... on the 2x4 LEGO brick growth
+    constant mu = h_{2x4} = lim_{n -> infinity} a(n)^{1/n} (OEIS A112389), improving
+    on Durhuus and Eilers' 2005 preprint (78.32 < mu <= 191.35), their 2014 journal
+    publication (78.32 < mu <= 176.58), and Eilers' 2016 survey (81 < mu < 177),
+    eliminating 44.4% of the prior best combined interval [81, 176.58], 45.9% of
+    [78.32, 176.58], and 53.0% of [78.32, 191.35]. For asymptotic convergence
+    (LegoMu.legoMu_tendsto), the formalization proves supermultiplicativity of rooted
+    building counts |A_n|, applies Mathlib's Subadditive.tendsto_lim to
+    n |-> -Real.log (rootedCount n) (with 0 |-> 0), identifies exp(-lim) with the
+    defining supremum legoMu = sSup { |A_n|^{1/n} | n >= 1 }, and transfers the limit
+    to unrooted counts a(n) via the sandwich (1/4)|A_n| <= a(n) <= |A_{n+1}|. For the
+    upper bound mu <= 418/3, the formalization combines a canonical FIFO breadth-first
+    (BFS) cluster-partition induction in local parent coordinates with a 2x4 stud-grid
+    overlap-trace characterization (helly_trace_iff) enabling an exact 4-column integer
+    dynamic program (dpFaceInt), verified across 4,889 reachable L2.5
+    first-sibling-fixed states (scale Q = 2^20 = 1,048,576) over 46-bit forbidden
+    masks. For the lower bound 431/5 <= mu, the formalization constructs a two-tier
+    3-brick-per-layer connected-component transfer matrix over 15,218 raw shapes
+    (2,000 D4-canonical shapes; 9,510 D4-canonical states: 286 core and 9,224 tail)
+    capped by an explicit 46-brick two-layer wall (18 + 28 bricks), verifies a 32-bit
+    exact-integer subeigenvector inequality T V >= (431/5) V (entries in [371, 10^7])
+    inside the Lean kernel via bit-parallel Nat bitwise-SIMD popcount evaluation and
+    explicit D4 symmetry reduction, and deduces 431/5 <= legoMu by pigeonhole over
+    brick counts n in [H, 3H + 47]. The exact initial counts a(1) = 1, a(2) = 24,
+    a(3) = 1560, and a(4) = 119580 are kernel-certified via a Burnside C4 quotient
+    identity (proving Fix_1 = Fix_3 = empty for 1 <= n <= 4) paired with a weighted
+    non-articulation leaf-extension step collapsed over D4 x Z2 orbits. All proofs
+    compile in Lean 4.36.0 module mode with zero sorry in Solution, zero
+    native_decide/ofReduceBool/Float, and standard axioms
+    [propext, Classical.choice, Quot.sound] only.
+  authors:
+    - "Anders Houlberg"
+  responsible_maintainers:
+    - "Anders Houlberg"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05A15"
+    - "05A16"
+    - "05B50"
+
+sources:
+  - title: "Machine-Checked Two-Sided Bounds 86.2 <= mu <= 139.333... on the 2x4 LEGO Brick Growth Constant"
+    authors:
+      - "Anders Houlberg"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original formalization and companion manuscript by Anders Houlberg
+      (ORCID 0009-0001-5943-3957, Ainders Math Lab, Copenhagen) proving the new
+      two-sided bounds 431/5 <= mu <= 418/3 on the 2x4 LEGO brick growth constant,
+      together with convergence a(n)^{1/n} -> mu (via rooted supermultiplicativity
+      and Mathlib's Subadditive.tendsto_lim) and formal kernel verification of
+      a(1)=1, a(2)=24, a(3)=1560, and a(4)=119580.
+  - title: "On the entropy of LEGO"
+    authors:
+      - "Bergfinnur Durhuus"
+      - "Soren Eilers"
+    id: "https://doi.org/10.1007/s12190-013-0730-9"
+    type: "paper"
+    location: "J. Appl. Math. Comput. 45 (2014), 433-448 (initial preprint arXiv:math/0504039, 2005)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes existence of mu = h_{2x4} via Fekete's lemma and proves 78.32 < mu <= 191.35 (2005 preprint) and 78.32 < mu <= 176.58 (2014 journal version)."
+  - title: "On the asymptotic enumeration of LEGO structures"
+    authors:
+      - "Mikkel Abrahamsen"
+      - "Soren Eilers"
+    id: "https://doi.org/10.1080/10586458.2011.564539"
+    type: "paper"
+    location: "Experimental Mathematics 20 (2011), 145-152"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Exact enumeration up to a(8) = 8,274,075,616,387 and Monte Carlo estimate mu ~ 117."
+  - title: "The LEGO counting problem"
+    authors:
+      - "Soren Eilers"
+    id: "https://doi.org/10.4169/amer.math.monthly.123.5.415"
+    type: "paper"
+    location: "American Mathematical Monthly 123 (2016), 415-426"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Expository account of the LEGO counting problem, OEIS A112389, and the bounds 81 < mu < 177."
+  - title: "OEIS A112389: Number of ways, counted up to symmetry, to build a contiguous building with n LEGO blocks of size 2 X 4"
+    authors:
+      - "N. J. A. Sloane"
+    contributors:
+      - name: "Soren Eilers"
+        role: "sequence contributor"
+    id: "https://oeis.org/A112389"
+    type: "other"
+    location: "https://oeis.org/A112389"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Canonical sequence a(1)=1, a(2)=24, a(3)=1560, a(4)=119580, ..., a(8)=8274075616387 (Abrahamsen-Eilers), a(9) (Johan Nilsson 2014), a(10) (Matthias Simon 2018), a(11)=8364925094730088313 (Eilers 2026), a(12)=863071731980723687036 (Rasmussen-Teller 2026)."
+  - title: "Counting LEGO configurations"
+    authors:
+      - "Alexander Gunning"
+      - "Anthony J. Guttmann"
+      - "Rasmus M. Nilsson"
+    id: "arXiv:2605.07380"
+    type: "paper"
+    location: "https://arxiv.org/abs/2605.07380"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Series analysis of OEIS A112389 (a(1)..a(10)) estimating mu = 117.25 +/- 0.05 (non-rigorous numerical extrapolation) and citing Eilers' bounds 81 < mu < 177."
+  - title: "Efficient counting of 2x4 LEGO brick buildings"
+    authors:
+      - "Soren Eilers"
+    id: "arXiv:2611.06986"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.06986"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Computes exact a(11) = 8,364,925,094,730,088,313, reviews Johan Nilsson's a(9) and Matthias Simon's a(10), and notes the December 19, 2026 independent computation of a(12) = 863,071,731,980,723,687,036 by Nichlas Rasmussen and Marcus Teller."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI + Claude Code"
+      models:
+        - "Gemini Neon 4"
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Mathematical design, C++/Python certificate synthesis, and Lean 4.36.0
+        proof engineering carried out on Apple M4 Max (64 GB RAM).
+    - method: "agent"
+      framework: "Claude Code + Codex CLI"
+      models:
+        - "claude-opus-5-6"
+        - "gpt-6.3-astra"
+      tool_setup: >-
+        Pre-submission adversarial review: zero-prior-context blind hostile audits
+        by claude-opus-5-6 (fresh-session reviews) and gpt-6.3-astra (xhigh,
+        independent cross-family audit whose two YAML metadata findings were
+        subsequently remediated and schema-checked) on read-only snapshots.
+  notes: >-
+    Directed and maintained by Anders Houlberg (Ainders Math Lab, Copenhagen).
+    All mathematical claims are mechanically checked by three independent
+    type-checking kernels: the Lean 4.36.0 kernel (via lake --wfail build,
+    leanchecker --fresh, and lake comparator), nanoda, and con-ron (--verified).
+
+status:
+  scope: >-
+    Proves all seven target theorems in namespace LegoMu: convergence of
+    a(n)^{1/n} to legoMu via rooted supermultiplicativity and Mathlib's
+    Subadditive.tendsto_lim (LegoMu.legoMu_tendsto), certified lower bound
+    431/5 <= legoMu (LegoMu.legoMu_ge), certified upper bound legoMu <= 418/3
+    (LegoMu.legoMu_le), and exact OEIS A112389 initial counts a(1)=1, a(2)=24,
+    a(3)=1560, a(4)=119580 (LegoMu.legoCount_one..four) in Lean 4.36.0 with
+    Mathlib v4.36.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "LegoMu.legoMu_tendsto"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoMu.legoMu_ge"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoMu.legoMu_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoMu.legoCount_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoMu.legoCount_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoMu.legoCount_three"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoMu.legoCount_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    None. The specification in Challenge.lean (importing Mathlib only) matches
+    LegoMu/Defs.lean verbatim and models the canonical Durhuus-Eilers / OEIS A112389
+    definition of contiguous 2x4 LEGO buildings (vertical stud attachment, pairwise
+    3D disjointness, equivalence under Z^3 translations and horizontal C_4 rotations,
+    no reflections or upside-down flips). Definitional agreement between Challenge.lean
+    and Solution.lean is verified by lake comparator and companion Fidelity.lean checks.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 (fresh-session blind hostile audit; not external human peer review)"
+    - "gpt-6.3-astra (Codex CLI xhigh independent cross-family blind hostile audit; not external human peer review)"
+  notes: >-
+    No external human peer review has been performed yet. Prior to v1.0.0
+    publication, this formalization underwent multi-kernel machine verification
+    (Lean v4.36.0 lake --wfail build, leanchecker --fresh, isolated leanexport +
+    structural cross-export agreement, nanoda_bin, con-ron --verified, local
+    unsandboxed lake comparator, Fidelity.lean with -DwarningAsError=true, and
+    5 negative controls) together with zero-prior-context blind automated audits
+    by claude-opus-5-6 and gpt-6.3-astra (xhigh).
+
+alignment:
+  namespace: "LegoMu"
+  statements:
+    - source: "Convergence lim_{n->infinity} a(n)^{1/n} = mu (via rooted supermultiplicativity and Mathlib Subadditive.tendsto_lim)"
+      lean: "LegoMu.legoMu_tendsto"
+      module: "Solution"
+      status: "proved"
+    - source: "Certified lower bound 431/5 = 86.2 <= mu"
+      lean: "LegoMu.legoMu_ge"
+      module: "Solution"
+      status: "proved"
+    - source: "Certified upper bound mu <= 418/3 = 139.333..."
+      lean: "LegoMu.legoMu_le"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact OEIS A112389 count a(1) = 1"
+      lean: "LegoMu.legoCount_one"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact OEIS A112389 count a(2) = 24"
+      lean: "LegoMu.legoCount_two"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact OEIS A112389 count a(3) = 1560"
+      lean: "LegoMu.legoCount_three"
+      module: "Solution"
+      status: "proved"
+    - source: "Exact OEIS A112389 count a(4) = 119580"
+      lean: "LegoMu.legoCount_four"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Anders Houlberg (Research Lead), Ainders Math Lab (ainders.dk). Gratefully
+  acknowledges Bergfinnur Durhuus, Soren Eilers (University of Copenhagen), and
+  Mikkel Abrahamsen for formulating and developing the LEGO brick enumeration
+  problem and OEIS A112389 (authored by N. J. A. Sloane), Johan Nilsson, Matthias
+  Simon, Nichlas Rasmussen, and Marcus Teller for exact enumerations, Alexander
+  Gunning, Anthony J. Guttmann, and Rasmus M. Nilsson for asymptotic series
+  analysis, and the Lean 4, Mathlib4, nanoda, con-ron, and Palomar communities.

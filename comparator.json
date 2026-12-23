@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LegoMu.legoMu_tendsto",
+    "LegoMu.legoMu_ge",
+    "LegoMu.legoMu_le",
+    "LegoMu.legoCount_one",
+    "LegoMu.legoCount_two",
+    "LegoMu.legoCount_three",
+    "LegoMu.legoCount_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

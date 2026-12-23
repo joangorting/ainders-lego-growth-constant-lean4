@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "DK1-LEGO: Machine-Checked Two-Sided Bounds 431/5 <= mu <= 418/3 and Exact Counts a(1)..a(4) for 2x4 LEGO Bricks (OEIS A112389)"
+message: "If you use this Lean 4 formalization or certificate data, please cite it as below."
+type: software
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+    affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: "MIT"
+repository-code: "https://github.com/joangorting/ainders-lego-growth-constant-lean4"
+keywords:
+  - "lean4"
+  - "formal-verification"
+  - "enumerative-combinatorics"
+  - "lego-combinatorics"
+  - "transfer-matrix"
+  - "growth-constant"
+  - "OEIS-A112389"
