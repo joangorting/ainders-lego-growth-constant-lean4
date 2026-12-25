@@ -35,3 +35,7 @@ lake env leanchecker --fresh -v Solution
 All seven exported theorems have been independently verified across **three independent type-checking kernels** — Lean `v4.36.0` (`lake --wfail build`, `leanchecker --fresh`, and `lake comparator`), `nanoda` (`26,855` declarations, `0` errors), and `con-ron --verified` (`25,498` declarations accepted) — together with `Fidelity.lean` (`6/6`, `-DwarningAsError=true`) and `5/5` tampered-certificate/statement negative controls. The companion manuscript (`dk1_lego_mu.pdf`), verification harness (`tools/verify_all.sh`, `tools/negative_controls.sh`, `tools/Fidelity.lean`), and verification logs are bundled in the `v1.0.0` release archive (`dk1_lego_mu_v1_0_0_verification.zip`) on GitHub Releases and Zenodo.
 
 See [AUTHORS.md](AUTHORS.md), [CITATION.cff](CITATION.cff), [formalization.yaml](formalization.yaml), and [LICENSE](LICENSE) for attribution, metadata, and MIT licensing.
+
+## AI-Assisted Research & Verification Disclosure
+
+This work was conducted by **Anders Houlberg** (Research Lead, Ainders Math Lab, Copenhagen, Denmark) using Ainders Math Lab's AI-assisted mathematical research and formal-verification workflow, covering literature analysis, search-heuristic engineering, formalization, code synthesis, and independent multi-model adversarial review. Every mathematical claim and certificate in this repository is independently machine-checked by formal proof kernels and/or deterministic external verifiers, and the human author takes full responsibility for the release.
